@@ -1,0 +1,16 @@
+name: Dependency Windows validation
+on: [push]
+jobs:
+  dependency-tests:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node --test test/dependency-pip-detection.test.js test/dependency-brew-detection.test.js test/dependency-installer-safety.test.js test/dependency-recheck-ui.test.js test/dependency-install-error-routing.test.js
